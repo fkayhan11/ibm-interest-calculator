@@ -2,7 +2,7 @@
 
 A small interest calculator web app built with vanilla JavaScript and bundled with Vite.
 
-This project started as the Simple Interest Calculator assignment from the IBM HTML, CSS, and JavaScript basics course. After completing the original requirements, I refactored the code into ES modules and expanded it into a standalone local project.
+This project started as the Simple Interest Calculator assignment from the IBM Introduction to HTML, CSS, & JavaScript course. After completing the original requirements, I refactored the code into ES modules and expanded it into a standalone local project.
 
 ## What was added
 

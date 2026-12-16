@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Simple Interest Calculator web application extended from the IBM HTML, CSS, and JavaScript course project.",
+  "description": "Simple Interest Calculator web application extended from the IBM Introduction to HTML, CSS, & JavaScript course project.",
   "scripts": {
     "dev": "vite --open",
     "build": "vite build",
