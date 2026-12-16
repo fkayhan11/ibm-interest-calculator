@@ -1,0 +1,17 @@
+{
+  "name": "simple-interest-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple Interest Calculator web application extended from the IBM HTML, CSS, and JavaScript course project.",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "license": "Apache-2.0"
+}
