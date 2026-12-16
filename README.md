@@ -8,7 +8,7 @@ This project started as the Simple Interest Calculator assignment from the IBM H
 
 - Separated the math, validation, and currency formatting (`src/calculator.js`) from the DOM logic (`src/main.js`).
 - Added an annual compound interest mode alongside simple interest, with a note comparing the two totals.
-- Added a year-by-year breakdown table and a principal-to-interest ratio bar.
+- Added a year-by-year breakdown table.
 - Added currency formatting for USD, EUR, TRY, and GBP via `Intl.NumberFormat`.
 - Replaced `alert()` validation with inline error messages and added unit tests using `node:test`.
 

@@ -7,55 +7,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="app-header">
+    <main class="container">
+      <header class="header">
         <h1>Simple Interest Calculator</h1>
-        <p class="subtitle">
-          Estimate simple or annually compounded interest with a year-by-year schedule.
-        </p>
+        <p class="lead">Calculate simple or annually compounded interest over time.</p>
       </header>
 
-      <main class="calculator-grid">
-        <section class="card controls-card" aria-labelledby="inputs-heading">
-          <h2 id="inputs-heading" class="section-title">Parameters</h2>
-
-          <form id="calculator-form" novalidate>
-            <div class="field-row two-col">
-              <div class="field">
-                <span class="field-label">Interest Type</span>
-                <div class="segmented-control" role="radiogroup" aria-label="Interest Type">
-                  <button
-                    type="button"
-                    class="segment active"
-                    data-mode="simple"
-                    aria-pressed="true"
-                  >
-                    Simple
-                  </button>
-                  <button
-                    type="button"
-                    class="segment"
-                    data-mode="compound"
-                    aria-pressed="false"
-                  >
-                    Compound
-                  </button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="currency">Currency</label>
-                <select id="currency" name="currency">
-                  <option value="USD" selected>USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="TRY">TRY (₺)</option>
-                  <option value="GBP">GBP (£)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="field-label" for="principal">Principal Amount</label>
+      <section class="panel" aria-label="Interest calculator">
+        <form id="calculator-form" novalidate>
+          <div class="form-row">
+            <label for="principal">Amount</label>
+            <div class="input-group">
+              <select id="currency" name="currency" aria-label="Currency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="TRY">TRY (₺)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
               <input
                 type="number"
                 id="principal"
@@ -63,16 +31,15 @@
                 min="1"
                 step="any"
                 value="1000"
-                placeholder="e.g. 1000"
+                placeholder="1000"
                 required
               />
             </div>
+          </div>
 
-            <div class="field">
-              <div class="label-between">
-                <label class="field-label" for="rate">Annual Interest Rate</label>
-                <output id="rate_val" class="rate-badge" for="rate">10.25%</output>
-              </div>
+          <div class="form-row">
+            <label for="rate">Interest Rate</label>
+            <div class="rate-row">
               <input
                 type="range"
                 id="rate"
@@ -82,15 +49,13 @@
                 step="0.25"
                 value="10.25"
               />
-              <div class="range-scale" aria-hidden="true">
-                <span>0.5%</span>
-                <span>12.5%</span>
-                <span>25%</span>
-              </div>
+              <output id="rate_val" class="rate-value" for="rate">10.25%</output>
             </div>
+          </div>
 
-            <div class="field">
-              <label class="field-label" for="years">No. of Years</label>
+          <div class="form-row">
+            <label for="years">No. of Years</label>
+            <div>
               <input
                 type="number"
                 id="years"
@@ -114,83 +79,85 @@
                 <option value="9">9</option>
                 <option value="10">10</option>
               </datalist>
-              <div class="preset-row" aria-label="Year presets">
-                <button type="button" class="preset-btn" data-years="1">1 yr</button>
-                <button type="button" class="preset-btn" data-years="3">3 yrs</button>
-                <button type="button" class="preset-btn" data-years="5">5 yrs</button>
-                <button type="button" class="preset-btn" data-years="10">10 yrs</button>
+              <div class="year-presets" aria-label="Quick year presets">
+                <button type="button" class="preset-btn" data-years="1">1y</button>
+                <button type="button" class="preset-btn" data-years="3">3y</button>
+                <button type="button" class="preset-btn" data-years="5">5y</button>
+                <button type="button" class="preset-btn" data-years="10">10y</button>
               </div>
             </div>
+          </div>
 
-            <p id="error-message" class="error-banner" role="alert" hidden></p>
-
-            <div class="actions">
-              <button type="submit" class="btn-primary">Compute Interest</button>
-              <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="card results-card" aria-labelledby="results-heading" aria-live="polite">
-          <h2 id="results-heading" class="section-title">Projection</h2>
-
-          <div class="metrics-grid">
-            <div class="metric">
-              <span class="metric-label">Principal</span>
-              <strong id="metric-principal" class="metric-value">—</strong>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Total Interest</span>
-              <strong id="metric-interest" class="metric-value accent">—</strong>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Total Amount</span>
-              <strong id="metric-total" class="metric-value">—</strong>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Maturity Year</span>
-              <strong id="metric-year" class="metric-value">—</strong>
+          <div class="form-row">
+            <span>Interest Type</span>
+            <div class="mode-tabs" role="radiogroup" aria-label="Interest Type">
+              <button type="button" class="mode-tab active" data-mode="simple" aria-pressed="true">
+                Simple
+              </button>
+              <button type="button" class="mode-tab" data-mode="compound" aria-pressed="false">
+                Compound (Annual)
+              </button>
             </div>
           </div>
 
-          <div class="ratio-block">
-            <div class="ratio-legend">
-              <span><i class="dot dot-principal"></i> Principal (<span id="pct-principal">0%</span>)</span>
-              <span><i class="dot dot-interest"></i> Interest (<span id="pct-interest">0%</span>)</span>
-            </div>
-            <div class="ratio-bar" aria-hidden="true">
-              <div id="bar-principal" class="bar-principal" style="width: 100%"></div>
-              <div id="bar-interest" class="bar-interest" style="width: 0%"></div>
-            </div>
-          </div>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
 
-          <p id="result" class="summary-text"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Compute Interest</button>
+            <button type="button" id="reset-btn" class="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="output-section" aria-live="polite">
+          <p id="result" class="result-summary"></p>
+
+          <dl class="totals-list">
+            <div>
+              <dt>Principal</dt>
+              <dd id="metric-principal">—</dd>
+            </div>
+            <div>
+              <dt>Total Interest</dt>
+              <dd id="metric-interest" class="interest-val">—</dd>
+            </div>
+            <div>
+              <dt>Final Amount</dt>
+              <dd id="metric-total">—</dd>
+            </div>
+            <div>
+              <dt>Maturity Year</dt>
+              <dd id="metric-year">—</dd>
+            </div>
+          </dl>
+
           <p id="comparison-note" class="comparison-note"></p>
 
-          <div class="schedule-wrapper">
-            <h3 class="schedule-title">Year-by-Year Breakdown</h3>
-            <div class="table-scroll">
+          <details class="schedule-details" open>
+            <summary>Year-by-year breakdown</summary>
+            <div class="table-wrap">
               <table class="schedule-table">
                 <thead>
                   <tr>
                     <th>Year</th>
                     <th>Calendar</th>
-                    <th class="num">Start Balance</th>
+                    <th class="num">Start</th>
                     <th class="num">Interest</th>
-                    <th class="num">End Balance</th>
+                    <th class="num">End</th>
                   </tr>
                 </thead>
                 <tbody id="schedule-body"></tbody>
               </table>
             </div>
-          </div>
-        </section>
-      </main>
+          </details>
+        </div>
+      </section>
 
-      <footer class="app-footer">
-        <p>&#169; 2026 Furkan. Extended from the IBM Simple Interest Calculator project.</p>
+      <footer class="footer">
+        <p>&#169; This Calculator belongs to Furkan</p>
       </footer>
-    </div>
+    </main>
 
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -28,18 +28,13 @@ const currencySelect = document.getElementById("currency");
 const resetBtn = document.getElementById("reset-btn");
 const errorBanner = document.getElementById("error-message");
 
-const modeButtons = document.querySelectorAll(".segment[data-mode]");
+const modeButtons = document.querySelectorAll(".mode-tab[data-mode]");
 const presetButtons = document.querySelectorAll(".preset-btn[data-years]");
 
 const metricPrincipal = document.getElementById("metric-principal");
 const metricInterest = document.getElementById("metric-interest");
 const metricTotal = document.getElementById("metric-total");
 const metricYear = document.getElementById("metric-year");
-
-const pctPrincipal = document.getElementById("pct-principal");
-const pctInterest = document.getElementById("pct-interest");
-const barPrincipal = document.getElementById("bar-principal");
-const barInterest = document.getElementById("bar-interest");
 
 const summaryEl = document.getElementById("result");
 const comparisonEl = document.getElementById("comparison-note");
@@ -106,7 +101,6 @@ function computeAndRender({ focusOnError = false } = {}) {
 
   const result = calcFn({ principal, rate, years });
   const altResult = altFn({ principal, rate, years });
-
   const fmt = (val) => formatCurrency(val, state.currency);
 
   metricPrincipal.textContent = fmt(result.principal);
@@ -114,28 +108,20 @@ function computeAndRender({ focusOnError = false } = {}) {
   metricTotal.textContent = fmt(result.totalAmount);
   metricYear.textContent = String(result.maturityYear);
 
-  const principalShare = result.totalAmount > 0 ? (result.principal / result.totalAmount) * 100 : 100;
-  const interestShare = 100 - principalShare;
-
-  pctPrincipal.textContent = `${principalShare.toFixed(1)}%`;
-  pctInterest.textContent = `${interestShare.toFixed(1)}%`;
-  barPrincipal.style.width = `${principalShare}%`;
-  barInterest.style.width = `${interestShare}%`;
-
-  const modeLabel = state.mode === "compound" ? "annually compounded" : "simple";
+  const modeLabel = state.mode === "compound" ? "an annually compounded" : "an";
   summaryEl.innerHTML =
-    `If you deposit <mark>${fmt(result.principal)}</mark> at a ${modeLabel} rate of ` +
-    `<mark>${result.rate}%</mark>, you will receive <mark>${fmt(result.totalAmount)}</mark> ` +
+    `If you deposit <mark>${fmt(result.principal)}</mark>, at ${modeLabel} interest rate of ` +
+    `<mark>${result.rate}%</mark>, you will receive an amount of <mark>${fmt(result.totalAmount)}</mark>, ` +
     `in the year <mark>${result.maturityYear}</mark>.`;
 
   const diff = Math.abs(altResult.interest - result.interest);
   if (years > 1 && diff > 0.005) {
     comparisonEl.textContent =
       state.mode === "simple"
-        ? `Annual compounding over ${years} years would earn ${fmt(diff)} more.`
+        ? `With annual compounding over ${years} years, the interest would be ${fmt(diff)} higher.`
         : `That is ${fmt(diff)} more than simple interest over ${years} years.`;
   } else {
-    comparisonEl.textContent = "Simple and annual compound interest are identical for a 1-year term.";
+    comparisonEl.textContent = "Simple and annual compound interest match for a 1-year term.";
   }
 
   renderSchedule(result.schedule, state.currency);
