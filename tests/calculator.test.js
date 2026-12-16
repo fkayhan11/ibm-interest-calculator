@@ -5,7 +5,7 @@ import {
   calculateSimpleInterest,
   calculateCompoundInterest,
   formatCurrency,
-} from "../src/js/calculator.js";
+} from "../src/calculator.js";
 
 test("validateInputs accepts valid positive inputs", () => {
   assert.deepEqual(
